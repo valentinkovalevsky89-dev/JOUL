@@ -349,7 +349,7 @@ footer p+p{margin-top:8px}
 <footer>
   <div class="wrap">
     <p>Ціни орієнтовні, станом на <span data-cfg="offerDate">17.12.2026</span>, USD за одиницю при партії від 1000 шт. Умови поставки фіксуються в ціновій пропозиції. Характеристики підтверджуються специфікацією. Зображення ілюстративні.</p>
-    <p>Роздрібна ціна для порівняння: оголошення на Prom.ua, листопад–грудень 2026. Курс НБУ на <span data-cfg="rateDate">14.12.2026</span>: <span data-cfg="rateText">45,24</span> грн за 1 USD.</p>
+    <p>Роздрібна ціна для порівняння: мінімальні ціни на Prom.ua станом на 17.12.2026. Курс НБУ на <span data-cfg="rateDate">14.12.2026</span>: <span data-cfg="rateText">45,24</span> грн за 1 USD.</p>
   </div>
 </footer>
 
@@ -464,6 +464,7 @@ document.documentElement.classList.add("js");
   function fillK(id,arr){ var s=$(id); arr.forEach(function(o,i){ var op=document.createElement("option"); op.value=i; op.textContent=o[0]+(o[1]?" — "+usd(o[1]):""); s.appendChild(op); }); s.onchange=calc; }
   ["frame","motor","props","fc","cam","vtx","ant","rx"].forEach(function(k){ fillK("k-"+k,K[k]); });
   $("k-frame").value=1;
+  $("k-fc").value=4;
   $("k-frame").onchange=function(){ var z=K.frame[+this.value][2]; if(z&&BYSIZE[z]){ $("k-motor").value=BYSIZE[z].motor; $("k-props").value=BYSIZE[z].props; } calc(); };
   $("k-vtx").onchange=function(){ $("k-ant").value=K.vtx[+this.value][2]==="5.8"?0:2; calc(); };
   $("k-qty").oninput=calc;
